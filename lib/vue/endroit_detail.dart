@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+
 import '../modele/endroit.dart';
 
 class EndroitDetail extends StatelessWidget {
@@ -43,9 +44,11 @@ class EndroitDetail extends StatelessWidget {
           width: double.infinity,
           height: 250,
           fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => const SizedBox(
+          errorBuilder: (_, _, _) => const SizedBox(
             height: 250,
-            child: Center(child: Icon(Icons.image_not_supported_outlined, size: 48)),
+            child: Center(
+              child: Icon(Icons.image_not_supported_outlined, size: 48),
+            ),
           ),
         ),
         Padding(

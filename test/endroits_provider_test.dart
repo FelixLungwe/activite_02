@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:activite2/providers/endroits_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -44,7 +45,9 @@ void main() {
     final notifier = container.read(endroitsProvider.notifier);
     expect(
       () => notifier.ajouterEndroit(
-        nom: 'Parc', image: File('a.jpg'), latitude: -3.43,
+        nom: 'Parc',
+        image: File('a.jpg'),
+        latitude: -3.43,
       ),
       throwsArgumentError,
     );

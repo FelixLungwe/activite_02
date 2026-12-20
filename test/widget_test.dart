@@ -14,7 +14,9 @@ void main() {
     expect(find.text('Obtenir ma localisation'), findsOneWidget);
   });
 
-  testWidgets('Une recherche vide de résultats affiche un message', (tester) async {
+  testWidgets('Une recherche vide de résultats affiche un message', (
+    tester,
+  ) async {
     await tester.pumpWidget(const ProviderScope(child: MonApplication()));
     await tester.enterText(find.byType(TextField), 'inconnu');
     await tester.pump();

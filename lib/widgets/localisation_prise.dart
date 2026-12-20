@@ -10,7 +10,7 @@ class LocalisationPrise extends StatefulWidget {
   });
 
   final void Function(double lat, double lng, String adresse)
-      onLocalisationSelectionnee;
+  onLocalisationSelectionnee;
 
   @override
   State<LocalisationPrise> createState() => _LocalisationPriseState();
@@ -42,11 +42,17 @@ class _LocalisationPriseState extends State<LocalisationPrise> {
       }
       if (!mounted) return;
       if (permission == LocationPermission.deniedForever) {
-        setState(() => _erreur = 'Autorisez la localisation dans les paramètres de l’application.');
+        setState(
+          () => _erreur =
+              'Autorisez la localisation dans les paramètres de l’application.',
+        );
         return;
       }
       if (permission == LocationPermission.denied) {
-        setState(() => _erreur = 'Permission refusée. Vous pouvez continuer sans localisation.');
+        setState(
+          () => _erreur =
+              'Permission refusée. Vous pouvez continuer sans localisation.',
+        );
         return;
       }
       final position = await Geolocator.getCurrentPosition(
@@ -61,7 +67,8 @@ class _LocalisationPriseState extends State<LocalisationPrise> {
       var adresse = '${lat.toStringAsFixed(4)}, ${lng.toStringAsFixed(4)}';
 
       try {
-        final lieux = await placemarkFromCoordinates(lat, lng)
+        final lieux = await Geocoding(locale: const Locale("fr"))
+            .placemarkFromCoordinates(lat, lng)
             .timeout(const Duration(seconds: 10));
         if (lieux.isNotEmpty) {
           final lieu = lieux.first;
@@ -73,6 +80,7 @@ class _LocalisationPriseState extends State<LocalisationPrise> {
           if (parties.isNotEmpty) adresse = parties.join(', ');
         }
       } catch (_) {
+        // En cas d’échec du géocodage, garder les coordonnées GPS.
       }
       if (!mounted) return;
       setState(() {
@@ -83,7 +91,9 @@ class _LocalisationPriseState extends State<LocalisationPrise> {
       widget.onLocalisationSelectionnee(lat, lng, adresse);
     } catch (_) {
       if (!mounted) return;
-      setState(() => _erreur = 'Localisation indisponible. Réessayez ou continuez sans nouvelle position.');
+      setState(
+        () => _erreur = 'Localisation indisponible. Réessayez ou continuez sans nouvelle position.',
+      );
     } finally {
       if (mounted) setState(() => _chargement = false);
     }
@@ -123,7 +133,10 @@ class _LocalisationPriseState extends State<LocalisationPrise> {
         if (_erreur != null)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Text(_erreur!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            child: Text(
+              _erreur!,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
           ),
         if (_chargement)
           const Center(child: CircularProgressIndicator())
@@ -131,7 +144,11 @@ class _LocalisationPriseState extends State<LocalisationPrise> {
           OutlinedButton.icon(
             onPressed: _obtenirLocalisation,
             icon: const Icon(Icons.my_location),
-            label: Text(aPosition ? 'Actualiser la localisation' : 'Obtenir ma localisation'),
+            label: Text(
+              aPosition
+                  ? 'Actualiser la localisation'
+                  : 'Obtenir ma localisation',
+            ),
           ),
       ],
     );

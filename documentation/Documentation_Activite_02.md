@@ -4,7 +4,7 @@
 
 Créer une application mobile simple qui permet d'ajouter des endroits favoris,
 de prendre une photo, de récupérer la localisation GPS et de consulter les
-informations enregistrées. Le projet utilise l'architecture MVC et Riverpod v2.
+informations enregistrées. Le projet utilise l'architecture MVC et Riverpod v3 (Notifier et NotifierProvider).
 
 ## Architecture MVC
 
@@ -48,5 +48,5 @@ Le nom et la photo sont obligatoires ; la localisation est facultative.
 ## Exécution et tests
 
 Voir le README à la racine et le scénario de tests manuels.
-Le projet fournit des tests unitaires et des tests de widgets ; leur exécution
-reste à effectuer avec le SDK Flutter. SQLite n'est pas inclus.
+Le projet fournit des tests unitaires et des tests de widgets. Voir le README
+pour les commandes de vérification. SQLite n’est pas inclus.

@@ -1,6 +1,8 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../providers/endroits_provider.dart';
 import '../widgets/image_prise.dart';
 import '../widgets/localisation_prise.dart';
@@ -29,8 +31,7 @@ class _AjoutEndroitState extends ConsumerState<AjoutEndroit> {
     setState(() => _imageSelectionnee = image);
   }
 
-  void _surLocalisationSelectionnee(
-      double lat, double lng, String adresse) {
+  void _surLocalisationSelectionnee(double lat, double lng, String adresse) {
     setState(() {
       _latitude = lat;
       _longitude = lng;
@@ -42,9 +43,9 @@ class _AjoutEndroitState extends ConsumerState<AjoutEndroit> {
     final nom = _nomController.text.trim();
 
     if (nom.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Veuillez saisir un nom.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Veuillez saisir un nom.')));
       return;
     }
 
@@ -55,7 +56,9 @@ class _AjoutEndroitState extends ConsumerState<AjoutEndroit> {
       return;
     }
 
-    ref.read(endroitsProvider.notifier).ajouterEndroit(
+    ref
+        .read(endroitsProvider.notifier)
+        .ajouterEndroit(
           nom: nom,
           image: _imageSelectionnee!,
           latitude: _latitude,
@@ -86,10 +89,7 @@ class _AjoutEndroitState extends ConsumerState<AjoutEndroit> {
             ),
             const SizedBox(height: 16),
 
-            const Text(
-              'Photo',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
+            const Text('Photo', style: TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             ImagePrise(onPhotoSelectionnee: _surPhotoSelectionnee),
             const SizedBox(height: 16),

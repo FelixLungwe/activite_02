@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -31,7 +32,9 @@ class _ImagePriseState extends State<ImagePrise> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Caméra indisponible. Veuillez réessayer.')),
+        const SnackBar(
+          content: Text('Caméra indisponible. Veuillez réessayer.'),
+        ),
       );
     } finally {
       if (mounted) setState(() => _chargement = false);
@@ -61,7 +64,7 @@ class _ImagePriseState extends State<ImagePrise> {
               width: double.infinity,
               height: 200,
               fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => const Text('Photo inaccessible'),
+              errorBuilder: (_, _, _) => const Text('Photo inaccessible'),
             ),
           ),
         ),

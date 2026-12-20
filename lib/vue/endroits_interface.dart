@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../modele/endroit.dart';
 import '../providers/endroits_provider.dart';
 import '../widgets/endroits_list.dart';
@@ -9,13 +10,11 @@ class EndroitsInterface extends ConsumerWidget {
   const EndroitsInterface({super.key});
 
   Future<void> _ajouter(BuildContext context) async {
-    final ajoute = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(builder: (_) => const AjoutEndroit()),
-    );
+    final ajoute = await Navigator.of(context)
+        .push<bool>(MaterialPageRoute(builder: (_) => const AjoutEndroit()));
     if (ajoute == true && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Endroit enregistré.')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Endroit enregistré.')));
     }
   }
 
@@ -43,9 +42,8 @@ class EndroitsInterface extends ConsumerWidget {
     );
     if (confirmer != true || !context.mounted) return;
     ref.read(endroitsProvider.notifier).supprimerEndroit(endroit.id);
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Endroit supprimé.')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Endroit supprimé.')));
   }
 
   @override
@@ -73,10 +71,7 @@ class EndroitsInterface extends ConsumerWidget {
 }
 
 class _RechercheEndroits extends StatefulWidget {
-  const _RechercheEndroits({
-    required this.endroits,
-    required this.onSupprimer,
-  });
+  const _RechercheEndroits({required this.endroits, required this.onSupprimer});
 
   final List<Endroit> endroits;
   final ValueChanged<Endroit> onSupprimer;

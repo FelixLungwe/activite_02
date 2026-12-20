@@ -3,13 +3,6 @@ allprojects {
         google()
         mavenCentral()
     }
-    configurations.all {
-        resolutionStrategy {
-            force("org.jetbrains.kotlin:kotlin-stdlib:2.1.21")
-            force("org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.1.21")
-            force("org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.1.21")
-        }
-    }
 }
 
 val newBuildDir: Directory =

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../modele/endroit.dart';
 import '../vue/endroit_detail.dart';
 
@@ -23,8 +24,11 @@ class EndroitsList extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.place_outlined, size: 64,
-                  color: Theme.of(context).colorScheme.primary),
+              Icon(
+                Icons.place_outlined,
+                size: 64,
+                color: Theme.of(context).colorScheme.primary,
+              ),
               const SizedBox(height: 16),
               Text(
                 rechercheActive
@@ -34,8 +38,10 @@ class EndroitsList extends StatelessWidget {
               ),
               if (!rechercheActive) ...[
                 const SizedBox(height: 8),
-                const Text('Appuyez sur + pour en ajouter un.',
-                    textAlign: TextAlign.center),
+                const Text(
+                  'Appuyez sur + pour en ajouter un.',
+                  textAlign: TextAlign.center,
+                ),
               ],
             ],
           ),
@@ -52,7 +58,10 @@ class EndroitsList extends StatelessWidget {
           key: ValueKey(endroit.id),
           margin: const EdgeInsets.only(bottom: 8),
           child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 6,
+            ),
             leading: CircleAvatar(
               radius: 26,
               child: ClipOval(
@@ -61,11 +70,16 @@ class EndroitsList extends StatelessWidget {
                   width: 52,
                   height: 52,
                   fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => const Icon(Icons.image_not_supported_outlined),
+                  errorBuilder: (_, _, _) =>
+                      const Icon(Icons.image_not_supported_outlined),
                 ),
               ),
             ),
-            title: Text(endroit.nom, maxLines: 2, overflow: TextOverflow.ellipsis),
+            title: Text(
+              endroit.nom,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
             subtitle: Text(
               endroit.adresse ?? 'Localisation non renseignée',
               maxLines: 1,
@@ -79,7 +93,9 @@ class EndroitsList extends StatelessWidget {
                     onPressed: () => onSupprimer!(endroit),
                   ),
             onTap: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => EndroitDetail(endroit: endroit)),
+              MaterialPageRoute(
+                builder: (_) => EndroitDetail(endroit: endroit),
+              ),
             ),
           ),
         );

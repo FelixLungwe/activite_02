@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'vue/endroits_interface.dart';
 
 void main() {
-  runApp(
-    const ProviderScope(
-      child: MonApplication(),
-    ),
-  );
+  runApp(const ProviderScope(child: MonApplication()));
 }
 
 class MonApplication extends StatelessWidget {

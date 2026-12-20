@@ -1,9 +1,10 @@
 import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../modele/endroit.dart';
 
 class EndroitsNotifier extends Notifier<List<Endroit>> {
-
   @override
   List<Endroit> build() => [];
 
